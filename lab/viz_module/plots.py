@@ -51,8 +51,16 @@ def plot_top_varieties(df: pd.DataFrame, out_path: str):
 
 
 def plot_boxplot_by_variety(df: pd.DataFrame, out_path: str):
-    """Boxplot de ``rating`` para as 5 variedades mais frequentes. Salve a figura
-    em ``out_path``."""
+    """Gera um boxplot das notas das cinco variedades mais frequentes.
+
+    Filtra o conjunto de dados para manter apenas as cinco variedades com o maior
+    número de registros, cria o gráfico com ``seaborn`` e o salva como PNG no
+    caminho informado.
+
+    Args:
+        df: DataFrame que contém as colunas ``variety`` e ``rating``.
+        out_path: Caminho do arquivo PNG onde a figura será salva.
+    """
     top_varieties = df["variety"].value_counts().head(5).index
     filtered = df[df["variety"].isin(top_varieties)].copy()
 
