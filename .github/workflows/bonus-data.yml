@@ -33,7 +33,7 @@ jobs:
         run: python lab/check.py --module all
 
       - name: Executar ETL
-        run: python -m lab.bonus_module.pipeline --input lab/data/does-not-exist.csv
+        run: python -m lab.bonus_module.pipeline
 
       - name: Publicar resumo
         run: cat lab/outputs/bonus/summary.md >> "$GITHUB_STEP_SUMMARY"
