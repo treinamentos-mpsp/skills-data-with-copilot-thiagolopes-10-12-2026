@@ -8,6 +8,8 @@ Valide com:  ``python lab/check.py --module viz``
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")  # backend sem interface gráfica (funciona no CI)
@@ -19,18 +21,49 @@ import seaborn as sns  # noqa: E402
 def plot_rating_distribution(df: pd.DataFrame, out_path: str):
     """Histograma da distribuição da coluna ``rating``. Inclua título e labels em
     português e salve a figura em ``out_path``."""
-    # Prompt sugerido: "Crie um histograma da coluna rating com 20 bins, título e
-    #  labels em português, e salve a figura em out_path."
-    raise NotImplementedError("Implemente com o apoio do GitHub Copilot.")
+    fig, ax = plt.subplots(figsize=(8, 5))
+    sns.histplot(data=df, x="rating", bins=20, ax=ax)
+    ax.set_title("Distribuição das notas")
+    ax.set_xlabel("Nota")
+    ax.set_ylabel("Quantidade")
+    fig.tight_layout()
+
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="png", dpi=150)
+    plt.close(fig)
 
 
 def plot_top_varieties(df: pd.DataFrame, out_path: str):
     """Gráfico de barras horizontais com as 10 variedades (``variety``) com maior
     quantidade de vinhos. Salve a figura em ``out_path``."""
-    raise NotImplementedError("Implemente com o apoio do GitHub Copilot.")
+    top = df["variety"].value_counts().head(10).sort_values()
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+    sns.barplot(x=top.values, y=top.index, ax=ax)
+    ax.set_title("10 variedades mais frequentes")
+    ax.set_xlabel("Quantidade")
+    ax.set_ylabel("Variedade")
+    fig.tight_layout()
+
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="png", dpi=150)
+    plt.close(fig)
 
 
 def plot_boxplot_by_variety(df: pd.DataFrame, out_path: str):
     """Boxplot de ``rating`` para as 5 variedades mais frequentes. Salve a figura
     em ``out_path``."""
-    raise NotImplementedError("Implemente com o apoio do GitHub Copilot.")
+    top_varieties = df["variety"].value_counts().head(5).index
+    filtered = df[df["variety"].isin(top_varieties)].copy()
+
+    fig, ax = plt.subplots(figsize=(10, 6))
+    sns.boxplot(data=filtered, x="variety", y="rating", ax=ax)
+    ax.set_title("Distribuição das notas por variedade")
+    ax.set_xlabel("Variedade")
+    ax.set_ylabel("Nota")
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
+    fig.tight_layout()
+
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, format="png", dpi=150)
+    plt.close(fig)
