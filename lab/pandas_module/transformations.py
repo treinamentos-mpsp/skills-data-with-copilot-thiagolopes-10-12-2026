@@ -54,3 +54,13 @@ def enrich_with_country(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     out["country"] = out["region"].str.rsplit(",", n=1).str[-1].str.strip()
     return out
+
+
+def test_enrich_with_country():
+    """Teste de validação da extração do país a partir da região."""
+    source = pd.DataFrame({"region": ["Mendocino, California", "Bordeaux, France"]})
+
+    result = enrich_with_country(source)
+
+    assert result["country"].tolist() == ["California", "France"]
+    assert "country" not in source.columns
